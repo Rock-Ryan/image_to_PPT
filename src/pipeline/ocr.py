@@ -75,12 +75,20 @@ class OcrExtractor:
         """Lazy-load PaddleOCR to avoid slow import at module level."""
         if self._ocr is None:
             from paddleocr import PaddleOCR
-            self._ocr = PaddleOCR(
-                use_angle_cls=True,
-                lang=self.lang,
-                use_gpu=self.use_gpu,
-                show_log=False,
-            )
+            try:
+                self._ocr = PaddleOCR(
+                    use_angle_cls=True,
+                    lang=self.lang,
+                    use_gpu=self.use_gpu,
+                    show_log=False,
+                )
+            except TypeError:
+                # Newer PaddleOCR versions removed use_gpu parameter
+                self._ocr = PaddleOCR(
+                    use_angle_cls=True,
+                    lang=self.lang,
+                    show_log=False,
+                )
 
     def run(self, image_path: str) -> list[OcrResult]:
         """Run OCR on an image and return structured results."""
