@@ -1,4 +1,4 @@
-from src.utils.coord import px_to_inches, inches_to_emu, bbox_px_to_inches
+from ppt_image_to_pptx.utils.coord import px_to_inches, inches_to_emu, bbox_px_to_inches
 
 
 def test_px_to_inches():

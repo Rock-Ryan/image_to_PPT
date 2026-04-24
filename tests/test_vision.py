@@ -1,7 +1,7 @@
 import os
 import tempfile
 from PIL import Image
-from src.pipeline.vision import VisionAnalyzer, build_vision_prompt
+from ppt_image_to_pptx.pipeline.vision import VisionAnalyzer, build_vision_prompt
 
 
 def test_build_vision_prompt():

@@ -15,7 +15,7 @@ def _create_test_image(path: str):
 
 
 def test_analyze_slide_tool():
-    from src.server import analyze_slide
+    from ppt_image_to_pptx.server import analyze_slide
     with tempfile.TemporaryDirectory() as tmpdir:
         img_path = os.path.join(tmpdir, "test.png")
         _create_test_image(img_path)
@@ -25,7 +25,7 @@ def test_analyze_slide_tool():
 
 
 def test_image_to_pptx_tool():
-    from src.server import image_to_pptx
+    from ppt_image_to_pptx.server import image_to_pptx
     with tempfile.TemporaryDirectory() as tmpdir:
         img_path = os.path.join(tmpdir, "test.png")
         _create_test_image(img_path)
@@ -38,7 +38,7 @@ def test_image_to_pptx_tool():
 
 
 def test_batch_convert_tool():
-    from src.server import batch_convert
+    from ppt_image_to_pptx.server import batch_convert
     with tempfile.TemporaryDirectory() as tmpdir:
         for i in range(2):
             _create_test_image(os.path.join(tmpdir, f"slide{i}.png"))

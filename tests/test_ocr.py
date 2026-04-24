@@ -1,7 +1,7 @@
 import os
 import tempfile
 from PIL import Image
-from src.pipeline.ocr import OcrExtractor, merge_boxes_on_same_line
+from ppt_image_to_pptx.pipeline.ocr import OcrExtractor, merge_boxes_on_same_line
 
 
 def test_merge_boxes_on_same_line():

@@ -1,7 +1,7 @@
 import os
 import tempfile
 from PIL import Image
-from src.utils.image import sample_dominant_color, crop_region
+from ppt_image_to_pptx.utils.image import sample_dominant_color, crop_region
 
 
 def test_sample_dominant_color():

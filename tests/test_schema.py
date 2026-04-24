@@ -1,4 +1,4 @@
-from src.models.schema import (
+from ppt_image_to_pptx.models.schema import (
     BBox, TextStyle, TextElement, ShapeElement, ImageElement,
     SlideAnalysis, PptxOutput, BatchResult,
 )

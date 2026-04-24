@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Union
 
-from src.models.schema import (
+from ppt_image_to_pptx.models.schema import (
     OcrResult,
     VisionResult,
     VisionElement,
@@ -13,7 +13,7 @@ from src.models.schema import (
     BBox,
     TextStyle,
 )
-from src.utils.image import sample_dominant_color
+from ppt_image_to_pptx.utils.image import sample_dominant_color
 
 logger = logging.getLogger(__name__)
 
@@ -140,7 +140,7 @@ def merge_ocr_and_vision(
             vimg, vi, len(vision_images), vision_result.layout_type,
             image_width, image_height,
         )
-        from src.models.schema import ImageElement
+        from ppt_image_to_pptx.models.schema import ImageElement
         elements.append(ImageElement(
             bbox=bbox,
             source=f"extracted_region_{len(elements)}.png",

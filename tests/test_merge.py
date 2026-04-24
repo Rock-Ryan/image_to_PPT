@@ -1,5 +1,5 @@
-from src.models.schema import OcrResult, VisionResult, VisionElement
-from src.pipeline.merge import merge_ocr_and_vision, infer_heuristic_style
+from ppt_image_to_pptx.models.schema import OcrResult, VisionResult, VisionElement
+from ppt_image_to_pptx.pipeline.merge import merge_ocr_and_vision, infer_heuristic_style
 
 
 def test_merge_aligned_results():

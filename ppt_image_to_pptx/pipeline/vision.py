@@ -5,7 +5,7 @@ import json
 import logging
 from pathlib import Path
 
-from src.models.schema import VisionResult, VisionElement
+from ppt_image_to_pptx.models.schema import VisionResult, VisionElement
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +104,7 @@ class VisionAnalyzer:
     def _analyze_claude(self, image_path: str) -> VisionResult:
         """Analyze using Claude API."""
         import anthropic
-        from src.utils.config import CLAUDE_API_KEY
+        from ppt_image_to_pptx.utils.config import CLAUDE_API_KEY
 
         api_key = self.api_key or CLAUDE_API_KEY
         client = anthropic.Anthropic(api_key=api_key)
@@ -141,7 +141,7 @@ class VisionAnalyzer:
     def _analyze_openai(self, image_path: str) -> VisionResult:
         """Analyze using OpenAI GPT-4o API."""
         from openai import OpenAI
-        from src.utils.config import OPENAI_API_KEY
+        from ppt_image_to_pptx.utils.config import OPENAI_API_KEY
 
         api_key = self.api_key or OPENAI_API_KEY
         client = OpenAI(api_key=api_key)
@@ -177,7 +177,7 @@ class VisionAnalyzer:
     def _analyze_qwen(self, image_path: str) -> VisionResult:
         """Analyze using Qwen VL API."""
         from openai import OpenAI
-        from src.utils.config import QWEN_API_KEY, QWEN_MODEL
+        from ppt_image_to_pptx.utils.config import QWEN_API_KEY, QWEN_MODEL
 
         api_key = self.api_key or QWEN_API_KEY
         client = OpenAI(

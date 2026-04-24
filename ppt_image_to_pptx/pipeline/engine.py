@@ -7,16 +7,16 @@ from pathlib import Path
 
 from PIL import Image
 
-from src.models.schema import (
+from ppt_image_to_pptx.models.schema import (
     SlideAnalysis,
     PptxOutput,
     BatchResult,
 )
-from src.pipeline.ocr import OcrExtractor
-from src.pipeline.vision import VisionAnalyzer
-from src.pipeline.merge import merge_ocr_and_vision
-from src.pipeline.generator import PptxGenerator
-from src.utils.config import (
+from ppt_image_to_pptx.pipeline.ocr import OcrExtractor
+from ppt_image_to_pptx.pipeline.vision import VisionAnalyzer
+from ppt_image_to_pptx.pipeline.merge import merge_ocr_and_vision
+from ppt_image_to_pptx.pipeline.generator import PptxGenerator
+from ppt_image_to_pptx.utils.config import (
     DEFAULT_VISION_MODEL,
     PADDLE_OCR_LANG,
     PADDLE_USE_GPU,
@@ -84,7 +84,7 @@ class PipelineEngine:
 
         bg_color = vision_result.background_color
         if not bg_color:
-            from src.utils.image import sample_dominant_color
+            from ppt_image_to_pptx.utils.image import sample_dominant_color
             bg_color = sample_dominant_color(img, 0, 0, 50, 50)
 
         return SlideAnalysis(

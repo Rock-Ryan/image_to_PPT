@@ -9,14 +9,14 @@ from pptx.util import Inches, Pt, Emu
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.dml.color import RGBColor
 
-from src.models.schema import (
+from ppt_image_to_pptx.models.schema import (
     SlideAnalysis,
     TextElement,
     ShapeElement,
     ImageElement,
     SlideElement,
 )
-from src.utils.coord import px_to_inches, inches_to_emu
+from ppt_image_to_pptx.utils.coord import px_to_inches, inches_to_emu
 
 logger = logging.getLogger(__name__)
 

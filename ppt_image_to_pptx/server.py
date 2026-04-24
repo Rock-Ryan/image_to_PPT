@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastmcp import FastMCP
 
-from src.pipeline.engine import PipelineEngine
+from ppt_image_to_pptx.pipeline.engine import PipelineEngine
 
 mcp = FastMCP(
     "ppt-image-to-pptx",
@@ -101,5 +101,10 @@ def batch_convert(
     return result.model_dump()
 
 
-if __name__ == "__main__":
+def main():
+    """Entry point for the ppt-image-to-pptx CLI command."""
     mcp.run()
+
+
+if __name__ == "__main__":
+    main()

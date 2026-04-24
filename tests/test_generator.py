@@ -1,10 +1,10 @@
 import os
 import tempfile
-from src.models.schema import (
+from ppt_image_to_pptx.models.schema import (
     TextElement, ShapeElement, ImageElement, SlideAnalysis,
     BBox, TextStyle,
 )
-from src.pipeline.generator import PptxGenerator
+from ppt_image_to_pptx.pipeline.generator import PptxGenerator
 
 
 def _make_analysis() -> SlideAnalysis:

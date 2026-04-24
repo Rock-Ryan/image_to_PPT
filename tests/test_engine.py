@@ -1,7 +1,7 @@
 import os
 import tempfile
 from PIL import Image, ImageDraw, ImageFont
-from src.pipeline.engine import PipelineEngine
+from ppt_image_to_pptx.pipeline.engine import PipelineEngine
 
 
 def _create_test_image(path: str):

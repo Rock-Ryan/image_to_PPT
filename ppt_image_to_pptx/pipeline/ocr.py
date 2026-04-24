@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from src.models.schema import OcrResult
+from ppt_image_to_pptx.models.schema import OcrResult
 
 logger = logging.getLogger(__name__)
 
