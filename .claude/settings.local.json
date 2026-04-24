@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "mcp__plugin_ecc_exa__web_search_exa",
+      "mcp__plugin_ecc_github__search_code",
+      "mcp__ide__getDiagnostics",
+      "mcp__plugin_ecc_context7__resolve-library-id",
+      "mcp__plugin_ecc_context7__query-docs",
+      "Bash(pip --version)",
+      "Bash(npm --version)",
+      "Bash(pip3 --version)",
+      "Bash(pip list:*)",
+      "Bash(where python:*)",
+      "Bash(where pip:*)",
+      "Bash(where python3:*)",
+      "Bash(where pip3:*)",
+      "Bash(/c/Users/zhang.yan160/AppData/Local/Microsoft/WindowsApps/python3.exe:*)",
+      "Bash(conda --version)",
+      "Bash(where conda:*)",
+      "Read(//c/Users/zhang.yan160/anaconda3/**)",
+      "Read(//c/Users/zhang.yan160/miniconda3/**)",
+      "Read(//c/Program Files/**)"
+    ]
+  }
+}
