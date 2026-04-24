@@ -1,5 +1,12 @@
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
 .env
 output/*.pptx
+*.egg
+.claude/
+.mcp.json
