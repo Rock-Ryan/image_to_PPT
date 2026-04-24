@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ppt-image-to-pptx": {
+      "command": "D:\\Users\\zhang.yan160\\Desktop\\PPTSKI\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "src.server"],
+      "cwd": "D:\\Users\\zhang.yan160\\Desktop\\PPTSKI"
+    }
+  }
+}

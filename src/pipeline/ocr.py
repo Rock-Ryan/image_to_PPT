@@ -64,46 +64,87 @@ def merge_boxes_on_same_line(
 
 
 class OcrExtractor:
-    """Wraps PaddleOCR for text detection and recognition."""
+    """Wraps RapidOCR (PaddleOCR models via ONNX Runtime) for text detection and recognition.
+
+    Falls back to PaddleOCR if RapidOCR is unavailable.
+    """
 
     def __init__(self, lang: str = "ch", use_gpu: bool = False):
         self.lang = lang
         self.use_gpu = use_gpu
         self._ocr = None
+        self._backend = None  # "rapid" or "paddle"
 
     def _init_ocr(self):
-        """Lazy-load PaddleOCR to avoid slow import at module level."""
-        if self._ocr is None:
+        """Lazy-load OCR engine. Prefers RapidOCR (no paddle DLL required)."""
+        if self._ocr is not None:
+            return
+
+        # Try RapidOCR first (uses ONNX Runtime, no paddle DLL needed)
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            self._ocr = RapidOCR()
+            self._backend = "rapid"
+            logger.info("Using RapidOCR backend")
+            return
+        except ImportError:
+            logger.info("RapidOCR not available, trying PaddleOCR")
+        except Exception as e:
+            logger.warning(f"RapidOCR init failed: {e}, trying PaddleOCR")
+
+        # Fallback to PaddleOCR
+        try:
             from paddleocr import PaddleOCR
-            try:
-                self._ocr = PaddleOCR(
-                    use_angle_cls=True,
-                    lang=self.lang,
-                    use_gpu=self.use_gpu,
-                    show_log=False,
-                )
-            except TypeError:
-                # Newer PaddleOCR versions removed use_gpu parameter
-                self._ocr = PaddleOCR(
-                    use_angle_cls=True,
-                    lang=self.lang,
-                    show_log=False,
-                )
+            self._ocr = PaddleOCR(lang=self.lang)
+            self._backend = "paddle"
+            logger.info("Using PaddleOCR backend")
+        except Exception as e:
+            logger.error(f"Failed to initialize any OCR engine: {e}")
+            self._ocr = None
 
     def run(self, image_path: str) -> list[OcrResult]:
         """Run OCR on an image and return structured results."""
         try:
             self._init_ocr()
         except Exception as e:
-            logger.error(f"Failed to initialize PaddleOCR: {e}")
+            logger.error(f"Failed to initialize OCR: {e}")
+            return []
+
+        if self._ocr is None:
             return []
 
         try:
-            raw_results = self._ocr.ocr(image_path, cls=True)
+            if self._backend == "rapid":
+                return self._run_rapid(image_path)
+            else:
+                return self._run_paddle(image_path)
         except Exception as e:
-            logger.error(f"PaddleOCR failed on {image_path}: {e}")
+            logger.error(f"OCR failed on {image_path}: {e}")
             return []
 
+    def _run_rapid(self, image_path: str) -> list[OcrResult]:
+        """Run OCR using RapidOCR backend."""
+        result, _ = self._ocr(image_path)
+        if not result:
+            return []
+
+        boxes = []
+        for bbox, text, confidence in result:
+            boxes.append({
+                "text": text,
+                "bbox": [[int(c[0]), int(c[1])] for c in bbox],
+                "confidence": float(confidence),
+            })
+
+        merged = merge_boxes_on_same_line(boxes)
+        return [
+            OcrResult(text=b["text"], bbox=b["bbox"], confidence=b["confidence"])
+            for b in merged
+        ]
+
+    def _run_paddle(self, image_path: str) -> list[OcrResult]:
+        """Run OCR using PaddleOCR backend."""
+        raw_results = self._ocr.ocr(image_path, cls=True)
         if not raw_results or not raw_results[0]:
             return []
 
@@ -119,7 +160,6 @@ class OcrExtractor:
             })
 
         merged = merge_boxes_on_same_line(boxes)
-
         return [
             OcrResult(text=b["text"], bbox=b["bbox"], confidence=b["confidence"])
             for b in merged
